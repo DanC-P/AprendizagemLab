@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1</title>
+</head>
+<body>
+    <h1>Atividade 1</h1>
+    <script>
+        var idade = parseInt(prompt('Informe sua idade: '));
+        /*Explicação de cada coisa:
+        var = declaração da variável, podendo também ser let ou const
+        parseInt = converte o valor recebido para inteiro
+        prompt = cria um pequena janela na web (prompt), onde solicitará um valor ao usuário, esse valor vai ser convertido pela função parseInt, pois recebido pelo prompt é String
+        
+        Em resumo essa linha permite que o usuário seja capaz de digitar sua idade e o valor recebido será convertido para inteiro.*/
+        if(idade >= 30) {
+            // Como a estrutura if é semelhante como as demais, não preciso explicar
+            console.log("Você é maior de idade"); // Imprime a mensagem no console da página.
+        }else{
+            console.log('Você é menor de idade');
+        }
+    </script>
+</body>
+</html>

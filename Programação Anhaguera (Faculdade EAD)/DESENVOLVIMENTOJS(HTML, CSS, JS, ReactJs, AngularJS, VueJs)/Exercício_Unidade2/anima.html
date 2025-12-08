@@ -1,0 +1,26 @@
+<!DOCTYPE html> <!-- Define o documento como HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página -->
+<head>
+  <meta charset="UTF-8" /> <!-- Permite o uso de acentos e caracteres especiais -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- Ajusta o layout para dispositivos móveis -->
+  <title>Animações simples</title> <!-- Título que aparece na aba do navegador -->
+
+  <!-- Importa o arquivo CSS externo -->
+  <link rel="stylesheet" href="anima.css" />
+</head>
+
+<!-- Quando a página termina de carregar, chama a função desenhar() -->
+<body onload="desenhar()">
+
+  <!-- Div usada como contêiner principal para alinhar os 3 canvas -->
+  <div class="wrap">
+    <!-- Cada canvas representa um objeto animado diferente -->
+    <canvas id="objeto1" width="150" height="150"></canvas>
+    <canvas id="objeto2" width="150" height="150"></canvas>
+    <canvas id="objeto3" width="150" height="150"></canvas>
+  </div>
+
+  <!-- Importa o código JavaScript -->
+  <script src="anima.js"></script>
+</body>
+</html>

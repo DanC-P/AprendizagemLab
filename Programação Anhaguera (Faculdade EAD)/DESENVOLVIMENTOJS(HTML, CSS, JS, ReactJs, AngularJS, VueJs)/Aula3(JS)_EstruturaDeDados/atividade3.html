@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estruturas de Dados - Funções</title>
+</head>
+<body>
+    <!-- Exemplo de uma função para somar dois números que não informados pelo usuário da aplicação -->
+     <script>
+        // Função escrita da forma declarada
+        /* function soma(n1, n2){
+            return n1 + n2;
+        }
+        let valor1 = parseInt(prompt('Informe o primeiro número'))
+        let valor2 = parseInt(prompt('Informe o segundo número'))
+        let resultado = soma(valor1, valor2);
+        alert('O resultado da soma é ' + resultado)
+        */
+       // Função escrita da forma Arrow Function
+       const soma = (n1, n2) => {
+            return n1 + n2;
+       }
+       let valor1 = parseInt(prompt('Informe o primeiro número'))
+       let valor2 = parseInt(prompt('Informe o segundo número'))
+       let resultado = soma(valor1, valor2);
+       alert('O resultado da soma é ' + resultado)
+     </script>
+</body>
+</html>

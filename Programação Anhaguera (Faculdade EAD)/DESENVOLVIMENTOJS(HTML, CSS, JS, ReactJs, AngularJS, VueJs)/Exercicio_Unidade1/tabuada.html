@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabuada Dinâmica</title>
+  <style>
+    :root{
+      --bg:#0e121a;
+      --card:#121826;
+      --text:#e6e9f2;
+      --muted:#9aa3b2;
+      --primary:#4c7df0;
+      --primary-2:#86a6ff;
+      --border:#20283a;
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --gap:16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f4f6fb;
+        --card:#ffffff;
+        --text:#0e1320;
+        --muted:#5e6b80;
+        --primary:#2f67f6;
+        --primary-2:#1743b3;
+        --border:#e6e8ef;
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 800px at 20% -10%, color-mix(in oklab, var(--primary), transparent 85%), transparent),
+        radial-gradient(1000px 700px at 110% 110%, color-mix(in oklab, var(--primary-2), transparent 90%), transparent),
+        var(--bg);
+      color:var(--text);
+      font: 16px/1.5 "Times New Roman", Times, serif;
+      display:flex; align-items:center; justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:min(100%, 880px);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      transition: all .3s ease;
+    }
+    .title{ margin:0 0 6px 0; font-size:clamp(20px, 3.5vw, 26px); letter-spacing:.2px; }
+    .subtitle{ margin:0 0 18px 0; color:var(--muted); font-size:14px; }
+
+    .layout{
+      display:grid;
+      gap: var(--gap);
+      grid-template-columns: 1fr;
+      transition: all .3s ease;
+    }
+    @media (min-width: 720px){
+      .layout{
+        grid-template-columns: 1.05fr .95fr;
+        align-items:start;
+      }
+    }
+
+    .field{ display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+    .field input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--text);
+      outline:none;
+    }
+    .actions{ display:flex; gap:10px; }
+    .btn{
+      appearance:none; border:1px solid var(--border);
+      background: linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary), #000 10%));
+      color:white; padding:10px 16px; border-radius:999px; cursor:pointer;
+      transition:transform .06s ease, box-shadow .2s ease, filter .2s ease;
+      width:100%;
+    }
+    .btn:focus{ outline:none; filter:brightness(1.05); }
+    .btn:hover{ transform: translateY(-1px); }
+
+    .panel{
+      border-left:1px dashed var(--border);
+      padding-left: var(--gap);
+      min-height: 220px;
+      max-height: 420px;
+      overflow:auto;
+      display:none; /* Oculto inicialmente */
+      opacity:0;
+      transition: opacity .4s ease;
+    }
+    .panel.show{
+      display:block;
+      opacity:1;
+    }
+    @media (max-width: 719.98px){
+      .panel{
+        border-left:none;
+        border-top:1px dashed var(--border);
+        padding-left:0;
+        padding-top: var(--gap);
+        max-height: 360px;
+      }
+    }
+
+    .status{ margin:4px 0 8px 0; color:var(--muted); min-height:20px; }
+    .list{
+      list-style:none; padding:0; margin:12px 0 0 0;
+    }
+    .list li{
+      padding:10px 0;
+      border-bottom:1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="app">
+    <h1 class="title">Tabuada</h1>
+    <p class="subtitle">Digite um número inteiro de 1 a 10</p>
+
+    <div class="layout">
+      <div>
+        <div class="field">
+          <input type="text" id="inputTabuada" placeholder="Ex.: 7" />
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnCalcular" title="Calcular">Calcular</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="panel" id="painelResultado">
+        <ul class="list" id="saida"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    function gerarTabuada(n){
+      if(!Number.isInteger(n) || n < 1 || n > 10)
+        throw new Error("Digite um inteiro entre 1 e 10.");
+      const linhas=[];
+      for(let i=1;i<=10;i++) linhas.push(`${n} x ${i} = ${n*i}`);
+      return linhas;
+    }
+
+    function renderLista(linhas){
+      const ul=document.getElementById("saida");
+      ul.innerHTML="";
+      for(const linha of linhas){
+        const li=document.createElement("li");
+        li.textContent=linha;
+        ul.appendChild(li);
+      }
+    }
+
+    function renderStatus(msg){
+      document.getElementById("status").textContent=msg||"";
+    }
+
+    function atualizar(){
+      const raw=document.getElementById("inputTabuada").value.trim();
+      const n=Number(raw);
+      const painel=document.getElementById("painelResultado");
+      try{
+        const linhas=gerarTabuada(n);
+        renderLista(linhas);
+        renderStatus("");
+        painel.classList.add("show"); // Mostra o painel após sucesso
+      }catch(err){
+        renderLista([]);
+        renderStatus(err.message);
+      }
+    }
+
+    document.getElementById("btnCalcular").addEventListener("click", atualizar);
+    document.getElementById("inputTabuada").addEventListener("keydown", (e)=>{
+      if(e.key==="Enter") atualizar();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* ===== RESET LEVE ===== */
+* {
+    box-sizing: border-box;
+}
+
+/* ===== FUNDO GERAL ===== */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ===== CONTAINER PRINCIPAL DO JOGO ===== */
+#container-principal {
+    max-width: 700px;
+    background: radial-gradient(circle at top, #222 0, #000 60%);
+    border-radius: 20px;
+    padding: 20px 25px 25px;
+    border: 2px solid #00ffc3;
+    box-shadow: 0 0 25px rgba(0, 255, 195, 0.4);
+}
+
+/* Título do jogo */
+#container-principal h1 {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 255, 195, 0.7);
+}
+
+/* ===== ÁREA DA MÁQUINA ===== */
+
+#maquinaImg {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* caixa que envolve a imagem da máquina */
+.caixa-maquina {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #efefef;              
+    border: 2px solid #111;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow:
+        inset 0 0 8px rgba(255, 255, 255, 0.2),
+        0 0 12px rgba(0, 255, 195, 0.5);
+    transition:
+        box-shadow 0.2s ease-out,
+        background 0.2s ease-out,
+        border-color 0.2s ease-out;
+}
+
+.caixa-maquina:hover {
+    background: #e0e0e0;
+    border-color: #00ffc3;
+    box-shadow:
+        inset 0 0 10px rgba(0, 255, 195, 0.3),
+        0 0 20px rgba(0, 255, 195, 0.6);
+}
+
+/* ===== ESCOLHAS DO JOGADOR ===== */
+
+.escolha-jogador {
+    cursor: pointer;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    padding: 10px;
+    transition:
+        transform 0.15s ease-out,
+        box-shadow 0.15s ease-out,
+        filter 0.15s ease-out,
+        border-color 0.15s ease-out;
+}
+
+.escolha-jogador:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(0, 255, 195, 0.7));
+}
+
+/* cada caixinha das escolhas */
+.caixa-escolha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #efefef;         
+    border: 2px solid #111;
+    border-radius: 16px;
+    padding: 15px;
+    transition:
+        border-color 0.2s ease-out,
+        box-shadow 0.2s ease-out,
+        background 0.2s ease-out;
+}
+
+.caixa-escolha:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 12px rgba(0, 255, 195, 0.5);
+    background: #e0e0e0;
+}
+
+/* ===== BOTÃO RESET ===== */
+
+#container-principal .btn {
+    background: linear-gradient(90deg, #ff006e, #ffbe0b);
+    color: #000;
+    font-weight: 600;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 999px;
+    box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+    transition:
+        transform 0.15s ease-out,
+        box-shadow 0.15s ease-out,
+        filter 0.15s ease-out;
+}
+
+#container-principal .btn:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 190, 11, 0.6);
+    filter: brightness(1.05);
+}
+
+#container-principal .btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+}
+
+/* ===== DIVISORES ENTRE AS SEÇÕES ===== */
+
+.divisor {
+    width: 100%;
+    height: 2px;
+    margin: 20px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 255, 195, 0.7),
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(0, 255, 195, 0.5);
+    border-radius: 50px;
+}

@@ -1,0 +1,51 @@
+# === Node / JS / Frontend ===
+node_modules/
+dist/
+build/
+.cache/
+.tmp/
+.vite/
+.next/
+coverage/
+*.log
+
+# Angular
+.angular/
+
+# Vue
+*.tsbuildinfo
+
+# React / ferramentas diversas
+*.eslintcache
+
+# === Java ===
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.gradle/
+out/
+.build/
+
+# === C / C++ / compilados ===
+*.o
+*.obj
+*.out
+*.exe
+*.dll
+*.so
+*.a
+
+# diretórios de saída genéricos
+output/
+
+# === IDE / editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === Sistema operacional ===
+.DS_Store
+Thumbs.db

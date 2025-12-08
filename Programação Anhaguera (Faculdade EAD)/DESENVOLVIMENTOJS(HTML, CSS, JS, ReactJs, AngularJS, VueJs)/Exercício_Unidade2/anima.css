@@ -1,0 +1,30 @@
+/* Define que padding e borda serão incluídos dentro da largura e altura do elemento */
+* {
+  box-sizing: border-box;
+}
+
+/* Centraliza todo o conteúdo na tela */
+body {
+  margin: 0; /* Remove margens padrão */
+  min-height: 100vh; /* Faz o body ocupar toda a altura da tela */
+  display: grid; /* Cria um grid para centralizar */
+  place-items: center; /* Centraliza horizontal e verticalmente */
+  font-family: system-ui, sans-serif; /* Define uma fonte limpa e moderna */
+}
+
+/* Define o comportamento do contêiner que envolve os canvases */
+.wrap {
+  display: flex; /* Coloca os canvases lado a lado */
+  gap: 16px; /* Espaço entre eles */
+  align-items: center; /* Alinha verticalmente */
+  justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* Define o estilo visual de cada canvas */
+canvas {
+  display: block; /* Remove espaçamento inferior padrão */
+  width: 150px; /* Largura visual */
+  height: 150px; /* Altura visual */
+  border: 1px solid #ddd; /* Borda leve para destaque */
+  border-radius: 8px; /* Cantos arredondados */
+}
